@@ -1,0 +1,151 @@
+/**
+ * @name Portheon Dark Gold
+ * @author coda-uma
+ * @version 1.2.0
+ * @description Clean dark charcoal theme with warm gold accents, dark-to-bright yellow @mentions, and rounded square avatars.
+ */
+
+.theme-dark {
+  /* Core Palette */
+  --gold-accent: #d4af37;
+  --gold-bright: #f0c44d;
+  --gold-soft: rgba(212, 175, 55, 0.16);
+
+  /* Mention Colors (Dark Yellow default -> Bright Yellow hover) */
+  --mention-dark-text: #d6a21e;
+  --mention-dark-bg: rgba(168, 121, 18, 0.24);
+  --mention-dark-border: rgba(184, 134, 24, 0.45);
+  --mention-hover-text: #ffd866;
+  --mention-hover-bg: rgba(240, 196, 77, 0.28);
+  --mention-hover-border: rgba(240, 196, 77, 0.65);
+
+  /* Neutral Dark Slate Surfaces */
+  --background-primary: #2b2d31;
+  --background-secondary: #232529;
+  --background-secondary-alt: #1c1e21;
+  --background-tertiary: #16171a;
+  --background-floating: #1e2024;
+
+  /* Discord Brand & Interactive Overrides */
+  --brand-experiment: var(--gold-accent);
+  --brand-experiment-500: var(--gold-accent);
+  --brand-experiment-560: #b89528;
+  --brand-experiment-600: #9e7f1f;
+
+  --text-normal: #f2f3f5;
+  --text-muted: #989ca6;
+  --header-primary: #ffffff;
+  --header-secondary: #b5bac1;
+  --interactive-normal: #b5bac1;
+  --interactive-hover: #f2f3f5;
+  --interactive-active: var(--gold-bright);
+
+  --background-modifier-hover: rgba(255, 255, 255, 0.05);
+  --background-modifier-selected: var(--gold-soft);
+  --background-modifier-accent: rgba(212, 175, 55, 0.22);
+
+  /* Typography */
+  --font-primary: "gg sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "gg sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Keep pinged message background dark (no full-message yellow wash) */
+[class*="mentioned_"] {
+  background-color: rgba(168, 121, 18, 0.07) !important;
+}
+
+/* Dark gold left accent stripe on pinged messages */
+[class*="mentioned_"]::before {
+  background-color: var(--mention-dark-text) !important;
+  width: 3px !important;
+}
+
+[class*="mentioned_"]:hover {
+  background-color: rgba(240, 196, 77, 0.11) !important;
+}
+
+/* Dark Yellow @everyone & @user Mention Pills (Default) */
+[class*="mention"] {
+  background-color: var(--mention-dark-bg) !important;
+  color: var(--mention-dark-text) !important;
+  border: 1px solid var(--mention-dark-border);
+  border-radius: 4px;
+  padding: 0 4px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+/* Bright Yellow on Hover */
+[class*="mention"]:hover {
+  background-color: var(--mention-hover-bg) !important;
+  color: var(--mention-hover-text) !important;
+  border-color: var(--mention-hover-border);
+}
+
+/* Xbox-Style Rounded Square Avatars */
+[class*="avatar_"] foreignObject,
+[class*="wrapper_"][role="img"] foreignObject,
+[class*="avatarStack_"] foreignObject {
+  mask: none !important;
+  -webkit-mask: none !important;
+  border-radius: 8px !important;
+}
+
+[class*="avatar_"],
+[class*="avatar_"] img,
+[class*="wrapper_"][role="img"],
+[class*="wrapper_"][role="img"] img,
+[class*="avatarDecoration_"] {
+  border-radius: 8px !important;
+}
+
+[class*="message_"] [class*="avatar_"] {
+  border: 1.5px solid rgba(214, 162, 30, 0.45);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* Dark Rounded Reaction Pills */
+[class*="reaction_"] {
+  background-color: #202226 !important;
+  border: 1px solid #35383f !important;
+  border-radius: 6px !important;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+[class*="reaction_"]:hover {
+  background-color: #292c32 !important;
+  border-color: var(--gold-accent) !important;
+}
+
+[class*="reactionMe_"] {
+  background-color: var(--gold-soft) !important;
+  border-color: var(--gold-accent) !important;
+}
+
+/* Selected Channel & Active Tabs */
+[class*="modeSelected_"] [class*="link_"] {
+  background-color: var(--gold-soft) !important;
+  border-left: 3px solid var(--gold-bright);
+}
+
+/* Primary Buttons in Warm Gold */
+button[class*="lookFilled_"][class*="colorBrand_"] {
+  background-color: var(--gold-accent) !important;
+  color: #16171a !important;
+  font-weight: 700;
+}
+
+button[class*="lookFilled_"][class*="colorBrand_"]:hover {
+  background-color: var(--gold-bright) !important;
+}
+
+/* Chat Input Bar */
+[class*="scrollableContainer_"] {
+  background-color: #202226 !important;
+  border: 1px solid #35383f !important;
+  border-radius: 8px !important;
+}
+
+[class*="scrollableContainer_"]:focus-within {
+  border-color: var(--gold-accent) !important;
+}

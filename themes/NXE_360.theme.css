@@ -1,0 +1,145 @@
+/**
+ * @name NXE_360
+ * @author coda-uma
+ * @description Compact Xbox 360 NXE BetterDiscord theme.
+ * @version 5.0.0
+ */
+
+:root, .theme-dark {
+  --nxe-font: "Convection", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-primary: var(--nxe-font) !important;
+  --font-display: var(--nxe-font) !important;
+  --font-headline: var(--nxe-font) !important;
+  --nxe-border: rgba(255, 255, 255, 0.08);
+  --nxe-lime: #8fd14f;
+  --nxe-glow: rgba(143, 209, 79, 0.52);
+  --nxe-card-border: rgba(143, 209, 79, 0.34);
+  --background-primary: #1a1c20 !important;
+  --background-secondary: #16181b !important;
+  --background-secondary-alt: #121417 !important;
+  --background-tertiary: #0f1113 !important;
+  --channeltextarea-background: #202328 !important;
+}
+
+body, button, input, select, textarea,
+[class*="appMount_"], [class*="app_"], [class*="name_"],
+[class*="title_"], [class*="header_"], [class*="membersGroup_"], [class*="channelName_"] {
+  font-family: var(--nxe-font) !important;
+  -webkit-font-smoothing: antialiased !important;
+}
+
+code, pre, [class*="codeBlockText_"], [class*="inlineCode_"] { font-family: "Consolas", monospace !important; }
+[class*="chat_"], [class*="chatContent_"] { background: linear-gradient(180deg, #1e2126 0%, #17191d 100%) !important; }
+[class*="sidebar_"] header[class*="header_"], section[class*="title_"] { border-radius: 0 !important; background: linear-gradient(180deg, #25282e 0%, #191b1f 100%) !important; border-bottom: 1px solid var(--nxe-border) !important; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35) !important; }
+nav[class*="guilds_"] { background: linear-gradient(180deg, #181a1e 0%, #101214 100%) !important; border-right: 1px solid var(--nxe-border) !important; }
+nav[class*="guilds_"] [class*="scroller_"] { padding-top: 10px !important; }
+[class*="sidebar_"] { border-radius: 0 !important; background: linear-gradient(180deg, #1b1d21 0%, #141619 100%) !important; border-right: 1px solid var(--nxe-border) !important; }
+
+/* Global Rounded-Square Avatars & Server Icons */
+[class*="avatar_"] :is(foreignObject, [class*="avatarStack_"], [class*="mask_"], img), img[class*="avatar_"], [class*="avatarHint_"] foreignObject { mask: none !important; -webkit-mask: none !important; border-radius: 9px !important; }
+img[class*="avatar_"], [class*="avatar_"] img { border: 1px solid rgba(255, 255, 255, 0.16) !important; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45) !important; box-sizing: border-box !important; }
+img[class*="replyAvatar_"], [class*="voiceUser_"] :is([class*="avatar_"], [class*="avatarContainer_"]) { mask: none !important; -webkit-mask: none !important; border-radius: 5px !important; }
+[class*="avatar_"] rect[mask] { rx: 3px !important; ry: 3px !important; }
+nav[class*="guilds_"] [class*="listItem_"] { filter: none !important; transition: transform 0.12s ease !important; }
+nav[class*="guilds_"] [class*="listItem_"]:hover { transform: scale(1.05) !important; filter: none !important; }
+nav[class*="guilds_"] [class*="listItem_"] :is(foreignObject, [class*="childWrapper_"], [class*="wrapper_"], img) { mask: none !important; -webkit-mask: none !important; border-radius: 12px !important; }
+nav[class*="guilds_"] [class*="listItem_"] foreignObject { overflow: hidden !important; box-sizing: border-box !important; border: 1px solid rgba(255, 255, 255, 0.14) !important; background: transparent !important; transition: border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease !important; }
+nav[class*="guilds_"] [class*="listItem_"]:hover foreignObject { border-color: rgba(143, 209, 79, 0.92) !important; background: linear-gradient(180deg, rgba(143, 209, 79, 0.34) 0%, rgba(82, 176, 67, 0.22) 50%, rgba(56, 134, 44, 0.32) 100%) !important; box-shadow: 0 0 8px rgba(82, 176, 67, 0.35) !important; }
+
+/* Channels, DMs & Settings Blades */
+[class*="privateChannels_"] [class*="channel_"] a { background: transparent !important; border: none !important; box-shadow: none !important; }
+:is([class*="containerDefault_"] [class*="link_"], [class*="privateChannels_"] [class*="channel_"] [class*="interactive_"], [class*="standardSidebarView_"] nav [class*="item_"]) { border-radius: 8px !important; border: 1px solid transparent !important; box-sizing: border-box !important; transition: transform 0.14s ease, margin-right 0.14s ease, background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease !important; }
+:is([class*="containerDefault_"] [class*="link_"], [class*="privateChannels_"] [class*="channel_"] [class*="interactive_"], [class*="standardSidebarView_"] nav [class*="item_"]):hover { background: linear-gradient(180deg, rgba(143, 209, 79, 0.32) 0%, rgba(82, 176, 67, 0.2) 50%, rgba(56, 134, 44, 0.3) 100%) !important; border-color: rgba(143, 209, 79, 0.8) !important; box-shadow: 0 0 12px rgba(82, 176, 67, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important; transform: translateX(3px) !important; margin-right: 6px !important; }
+:is([class*="modeSelected_"] [class*="link_"], [class*="privateChannels_"] [class*="channel_"] [class*="interactiveSelected_"], [class*="standardSidebarView_"] nav [class*="selected_"]) { background: linear-gradient(180deg, #5d9632 0%, #3d6e22 50%, #2a4f17 100%) !important; border-color: rgba(143, 209, 79, 0.72) !important; box-shadow: 0 0 8px rgba(82, 176, 67, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important; }
+:is([class*="modeSelected_"] [class*="link_"], [class*="privateChannels_"] [class*="channel_"] [class*="interactiveSelected_"], [class*="standardSidebarView_"] nav [class*="selected_"]) * { color: #f4f7f2 !important; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75) !important; }
+/* Mentions & Status-Colored Member Cards */
+[class*="mention_"], .mention { background: linear-gradient(90deg, rgba(44, 37, 20, 0.92) 0%, rgba(168, 124, 34, 0.42) 100%) !important; color: #ffd970 !important; border: 1px solid rgba(240, 184, 64, 0.45) !important; border-radius: 6px !important; padding: 0 5px !important; font-weight: 600 !important; transition: background 0.14s ease, box-shadow 0.14s ease, color 0.14s ease !important; }
+[class*="mention_"]:hover, .mention:hover { background: linear-gradient(90deg, rgba(72, 58, 26, 0.96) 0%, rgba(219, 166, 48, 0.62) 100%) !important; color: #fff2c2 !important; box-shadow: 0 0 8px rgba(240, 184, 64, 0.4) !important; }
+aside[class*="membersWrap_"], [class*="members_"], [class*="nowPlayingColumn_"] { background: linear-gradient(180deg, #1b1d21 0%, #141619 100%) !important; border-left: 1px solid var(--nxe-border) !important; }
+:is(aside[class*="membersWrap_"] [class*="member_"], aside[class*="membersWrap_"] [class*="container_"][class*="clickable_"], [class*="nowPlayingColumn_"] [class*="itemCard_"], [class*="activityCard_"]) { position: relative !important; margin: 4px 8px !important; border-radius: 10px !important; border: 1px solid var(--nxe-card-border) !important; background: linear-gradient(180deg, rgba(38, 41, 46, 0.82) 0%, rgba(25, 27, 31, 0.88) 100%) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07) !important; transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease !important; }
+aside[class*="membersWrap_"] [class*="member_"]:is([class*="offline_"], :not(:has([class*="avatar_"] rect[mask]))) { border-color: transparent !important; background: rgba(25, 27, 31, 0.42) !important; box-shadow: none !important; }
+aside[class*="membersWrap_"] [class*="member_"]:has([class*="avatar_"] :is([fill="#f0b232" i], [fill="#faa61a" i], [fill*="240, 178, 50"], [mask*="idle"])) { border-color: rgba(245, 166, 35, 0.48) !important; }
+aside[class*="membersWrap_"] [class*="member_"]:has([class*="avatar_"] :is([fill="#f23f43" i], [fill="#ed4245" i], [fill*="242, 63, 67"], [mask*="dnd"])) { border-color: rgba(242, 63, 67, 0.48) !important; }
+:is(aside[class*="membersWrap_"] [class*="member_"], aside[class*="membersWrap_"] [class*="container_"][class*="clickable_"], [class*="nowPlayingColumn_"] [class*="itemCard_"], [class*="activityCard_"])::before { content: "" !important; position: absolute !important; left: -6px !important; top: 12% !important; bottom: 12% !important; width: 3px !important; border-radius: 99px !important; background: var(--nxe-lime) !important; box-shadow: 0 0 8px var(--nxe-glow) !important; opacity: 0 !important; transition: opacity 0.14s ease !important; }
+:is(aside[class*="membersWrap_"] [class*="member_"], aside[class*="membersWrap_"] [class*="container_"][class*="clickable_"], [class*="nowPlayingColumn_"] [class*="itemCard_"], [class*="activityCard_"]):hover { background: linear-gradient(180deg, rgba(143, 209, 79, 0.24) 0%, rgba(82, 176, 67, 0.14) 100%) !important; border-color: rgba(143, 209, 79, 0.85) !important; box-shadow: 0 0 12px rgba(82, 176, 67, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important; }
+:is(aside[class*="membersWrap_"] [class*="member_"], aside[class*="membersWrap_"] [class*="container_"][class*="clickable_"], [class*="nowPlayingColumn_"] [class*="itemCard_"], [class*="activityCard_"]):hover::before { opacity: 1 !important; }
+aside[class*="membersWrap_"] [class*="member_"]:has([class*="avatar_"] :is([fill="#f0b232" i], [fill="#faa61a" i], [fill*="240, 178, 50"], [mask*="idle"]))::before { background: #f5a623 !important; box-shadow: 0 0 8px rgba(245, 166, 35, 0.6) !important; }
+aside[class*="membersWrap_"] [class*="member_"]:has([class*="avatar_"] :is([fill="#f0b232" i], [fill="#faa61a" i], [fill*="240, 178, 50"], [mask*="idle"])):hover { background: linear-gradient(180deg, rgba(245, 166, 35, 0.24) 0%, rgba(210, 130, 20, 0.14) 100%) !important; border-color: rgba(245, 166, 35, 0.88) !important; box-shadow: 0 0 12px rgba(245, 166, 35, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important; }
+aside[class*="membersWrap_"] [class*="member_"]:has([class*="avatar_"] :is([fill="#f23f43" i], [fill="#ed4245" i], [fill*="242, 63, 67"], [mask*="dnd"]))::before { background: #f23f43 !important; box-shadow: 0 0 8px rgba(242, 63, 67, 0.6) !important; }
+aside[class*="membersWrap_"] [class*="member_"]:has([class*="avatar_"] :is([fill="#f23f43" i], [fill="#ed4245" i], [fill*="242, 63, 67"], [mask*="dnd"])):hover { background: linear-gradient(180deg, rgba(242, 63, 67, 0.24) 0%, rgba(195, 40, 45, 0.14) 100%) !important; border-color: rgba(242, 63, 67, 0.88) !important; box-shadow: 0 0 12px rgba(242, 63, 67, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important; }
+aside[class*="membersWrap_"] [class*="member_"]:is([class*="offline_"], :not(:has([class*="avatar_"] rect[mask])))::before { background: #8c929c !important; box-shadow: 0 0 8px rgba(140, 146, 156, 0.45) !important; }
+aside[class*="membersWrap_"] [class*="member_"]:is([class*="offline_"], :not(:has([class*="avatar_"] rect[mask]))):hover { background: linear-gradient(180deg, rgba(140, 146, 156, 0.18) 0%, rgba(90, 95, 105, 0.1) 100%) !important; border-color: rgba(140, 146, 156, 0.45) !important; box-shadow: 0 0 10px rgba(140, 146, 156, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important; }
+
+/* Smooth GPU-Accelerated Bottom-Left Panel, Stream PiP, Chat Input & Menus */
+:is(section[class*="panels_"], div[class*="panels_"]) { background: linear-gradient(180deg, #24272c 0%, #17191d 100%) !important; border-top: 1px solid var(--nxe-lime) !important; opacity: 0 !important; transform: translateY(14px) !important; will-change: transform, opacity !important; transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.14s ease !important; }
+:is(section[class*="panels_"], div[class*="panels_"]):is(:hover, :focus-within) { opacity: 1 !important; transform: translateY(0) !important; }
+:is(section[class*="panels_"], div[class*="panels_"]) button { border-radius: 6px !important; transition: background 0.12s ease !important; }
+:is(section[class*="panels_"], div[class*="panels_"]) button:hover { background: rgba(143, 209, 79, 0.24) !important; }
+[class*="pictureInPictureWindow_"], [class*="wrapper_"][class*="minimum_"] { border-radius: 10px !important; border: 1px solid var(--nxe-card-border) !important; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6) !important; overflow: hidden !important; }
+[class*="channelTextArea_"] [class*="scrollableContainer_"] { background: linear-gradient(180deg, #22252a 0%, #191b1f 100%) !important; border: 1px solid var(--nxe-border) !important; border-radius: 10px !important; }
+[class*="channelTextArea_"] [class*="scrollableContainer_"]:focus-within { border-color: rgba(143, 209, 79, 0.65) !important; box-shadow: 0 0 10px rgba(82, 176, 67, 0.22) !important; }
+[class*="menu_"] { background: #1b1d21 !important; border: 1px solid var(--nxe-border) !important; border-radius: 10px !important; }
+[class*="menu_"] [class*="item_"]:is([class*="focused_"], :hover) { background: linear-gradient(180deg, #5d9632 0%, #3d6e22 100%) !important; color: #fff !important; border-radius: 6px !important; box-shadow: 0 0 8px rgba(82, 176, 67, 0.35) !important; }
+/* Fluid NXE Spring Transitions & Smooth Scrolling */
+[class*="scroller_"] {
+  scroll-behavior: smooth !important;
+}
+
+/* Snappy NXE Spring Easing for Channels, DMs, Settings & Member Cards */
+:is([class*="containerDefault_"] [class*="link_"],
+    [class*="privateChannels_"] [class*="channel_"] [class*="interactive_"],
+    [class*="standardSidebarView_"] nav [class*="item_"],
+    aside[class*="membersWrap_"] [class*="member_"],
+    [class*="nowPlayingColumn_"] [class*="itemCard_"]) {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.16s ease,
+              border-color 0.16s ease,
+              box-shadow 0.16s ease !important;
+  will-change: transform !important;
+}
+
+/* Tactile Press-In Feedback on Click */
+:is([class*="containerDefault_"] [class*="link_"],
+    [class*="privateChannels_"] [class*="channel_"] [class*="interactive_"],
+    aside[class*="membersWrap_"] [class*="member_"],
+    nav[class*="guilds_"] [class*="listItem_"]):active {
+  transform: scale(0.97) !important;
+  transition-duration: 0.06s !important;
+}
+
+/* Smooth Server Icon Spring */
+nav[class*="guilds_"] [class*="listItem_"] {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: transform !important;
+}
+
+/* Soft Glide-In for Context Menus, User Popouts & Modals */
+[class*="menu_"],
+[class*="userPopoutOuter_"],
+[class*="root_"][class*="fullscreenOnMobile_"] {
+  animation: nxePopIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+@keyframes nxePopIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+/* Force square chat avatar and scale circular decoration to fit INSIDE the square */
+[class*="contents_"] > img[class*="avatar_"],
+[class*="message_"] img[class*="avatar_"] {
+    border-radius: 4px !important;
+}
+
+[class*="message_"] [class*="avatarDecoration_"] {
+    width: 38px !important;
+    height: 38px !important;
+    top: 1px !important;
+    left: 17px !important; /* Centers the 38px ring inside Discord's 40px chat avatar slot (which starts at left: 16px) */
+    transform: none !important;
+}

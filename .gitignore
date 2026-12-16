@@ -1,0 +1,16 @@
+# Secrets and local environment
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+credentials.json
+secrets.json
+*secret*
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
