@@ -14,7 +14,19 @@ Custom CSS themes for BetterDiscord — hand-tuned selectors and palettes for a 
 1. Install [BetterDiscord](https://betterdiscord.app/) if you haven't already.
 2. Open **Settings → Themes → Open Themes Folder**.
 3. Copy the `.theme.css` file(s) from [`themes/`](themes/) into that folder.
-4. Return to **Settings → Themes** and enable the theme.
+4. Return to **Settings → Themes** and enable **one** theme at a time (they override the same Discord surfaces).
+
+## UX & accessibility pass
+
+Both themes were tuned for everyday readability and usability while keeping their identity:
+
+- **Readable hierarchy**: brighter muted text, clearer headers, link/code block contrast, and slightly looser message line-height.
+- **Never hide controls**: the NXE bottom user panel is always visible instead of fading in on hover.
+- **Calm hover states**: channel rows no longer reflow on hover, selected rows use an inset accent bar instead of shifting content, and glows are subtler.
+- **Keyboard friendly**: visible `:focus-visible` rings on buttons, links, inputs, menus, and sidebar rows; popout/menu items highlight on keyboard focus too.
+- **Motion preferences**: transitions and pop-in animations respect `prefers-reduced-motion`.
+- **Consistent chrome**: themed slim scrollbars, text selection color, tooltips, popouts, menus, chat input focus states, and unread badges.
+- **Tighter selectors**: mention styling is scoped to `[class*="mention_"], .mention` so it no longer leaks onto unrelated elements.
 
 ## How these are built
 
