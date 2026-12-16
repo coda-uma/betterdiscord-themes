@@ -1,0 +1,389 @@
+/**
+ * @name OpenCode Burnt Orange
+ * @author coda-uma
+ * @version 1.0.0
+ * @description Sleek matte charcoal theme inspired by the OpenCode interface — burnt orange accents, warm neutral surfaces, crisp typography, calm focus states, and accessible contrast.
+ */
+
+.theme-dark {
+  /* OpenCode-inspired palette */
+  --oc-bg: #111110;
+  --oc-bg-deep: #0c0c0b;
+  --oc-surface: #171715;
+  --oc-surface-raised: #1d1c19;
+  --oc-surface-hover: #24221e;
+  --oc-border: rgba(255, 255, 255, 0.07);
+  --oc-border-strong: rgba(255, 255, 255, 0.12);
+
+  --oc-orange: #e0702b;
+  --oc-orange-bright: #ff8f45;
+  --oc-orange-deep: #b8511b;
+  --oc-orange-pale: #ffd3b0;
+  --oc-orange-soft: rgba(224, 112, 43, 0.14);
+  --oc-orange-soft-hover: rgba(224, 112, 43, 0.22);
+  --oc-orange-line: rgba(224, 112, 43, 0.32);
+
+  /* Discord surface mapping */
+  --background-primary: var(--oc-bg);
+  --background-secondary: var(--oc-surface);
+  --background-secondary-alt: #131311;
+  --background-tertiary: var(--oc-bg-deep);
+  --background-floating: var(--oc-surface-raised);
+  --channeltextarea-background: var(--oc-surface-raised);
+
+  /* Brand controls */
+  --brand-experiment: var(--oc-orange);
+  --brand-experiment-500: var(--oc-orange);
+  --brand-experiment-560: var(--oc-orange-deep);
+  --brand-experiment-600: #9e4415;
+
+  /* Readable text hierarchy */
+  --text-normal: #f3ede5;
+  --text-muted: #a59c90;
+  --header-primary: #fffaf3;
+  --header-secondary: #cbc2b6;
+  --interactive-normal: #b8afa2;
+  --interactive-hover: #f7f1e9;
+  --interactive-active: #ffffff;
+  --interactive-muted: #766e63;
+  --focus-primary: var(--oc-orange-bright);
+
+  --background-modifier-hover: rgba(255, 255, 255, 0.055);
+  --background-modifier-selected: var(--oc-orange-soft);
+  --background-modifier-accent: rgba(255, 255, 255, 0.08);
+
+  --font-primary: "Inter", "gg sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Inter", "gg sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+::selection {
+  background: rgba(224, 112, 43, 0.35);
+  color: #fffaf3;
+}
+
+/* Slim scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(224, 112, 43, 0.3) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(224, 112, 43, 0.26);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(224, 112, 43, 0.48);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Visible keyboard focus */
+:is(a, button, input, select, textarea, summary, [tabindex], [role="button"], [role="link"], [role="menuitem"], [role="option"]):focus-visible {
+  outline: 2px solid var(--oc-orange-bright) !important;
+  outline-offset: 1px !important;
+}
+
+/* Chat readability */
+[class*="chat_"], [class*="chatContent_"] {
+  background: var(--oc-bg) !important;
+}
+
+[class*="messageContent_"] {
+  line-height: 1.45;
+}
+
+[class*="markup_"] a {
+  color: var(--oc-orange-bright);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 143, 69, 0.35);
+}
+
+[class*="markup_"] a:hover {
+  color: var(--oc-orange-pale);
+  border-bottom-color: currentColor;
+}
+
+[class*="markup_"] code {
+  background: var(--oc-bg-deep);
+  border: 1px solid var(--oc-border);
+  border-radius: 5px;
+  color: var(--oc-orange-pale);
+  padding: 1px 5px;
+}
+
+[class*="markup_"] pre {
+  background: var(--oc-bg-deep);
+  border: 1px solid var(--oc-border);
+  border-radius: 8px;
+}
+
+/* Pinged messages */
+[class*="mentioned_"] {
+  background-color: rgba(224, 112, 43, 0.075) !important;
+  box-shadow: inset 3px 0 0 var(--oc-orange) !important;
+}
+
+[class*="mentioned_"]:hover {
+  background-color: rgba(224, 112, 43, 0.12) !important;
+}
+
+/* Mentions */
+[class*="mention_"], .mention {
+  background-color: rgba(224, 112, 43, 0.2) !important;
+  color: var(--oc-orange-pale) !important;
+  border: 1px solid rgba(224, 112, 43, 0.45);
+  border-radius: 5px;
+  padding: 0 4px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+[class*="mention_"]:hover, .mention:hover {
+  background-color: rgba(224, 112, 43, 0.34) !important;
+  color: #fff1e3 !important;
+  border-color: var(--oc-orange-bright);
+}
+
+/* Sleek rounded-square avatars */
+[class*="avatar_"] foreignObject,
+[class*="wrapper_"][role="img"] foreignObject,
+[class*="avatarStack_"] foreignObject {
+  mask: none !important;
+  -webkit-mask: none !important;
+  border-radius: 8px !important;
+}
+
+[class*="avatar_"],
+[class*="avatar_"] img,
+[class*="wrapper_"][role="img"],
+[class*="wrapper_"][role="img"] img,
+[class*="avatarDecoration_"] {
+  border-radius: 8px !important;
+}
+
+[class*="message_"] [class*="avatar_"] {
+  border: 1px solid rgba(224, 112, 43, 0.35);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Server rail & sidebars: flat matte surfaces with hairline borders */
+nav[class*="guilds_"] {
+  background: var(--oc-bg-deep) !important;
+  border-right: 1px solid var(--oc-border) !important;
+}
+
+nav[class*="guilds_"] [class*="listItem_"] {
+  filter: none !important;
+  transition: transform 0.12s ease !important;
+}
+
+nav[class*="guilds_"] [class*="listItem_"]:hover {
+  transform: scale(1.05) !important;
+}
+
+nav[class*="guilds_"] [class*="listItem_"] :is(foreignObject, [class*="childWrapper_"], [class*="wrapper_"], img) {
+  mask: none !important;
+  -webkit-mask: none !important;
+  border-radius: 12px !important;
+}
+
+nav[class*="guilds_"] [class*="listItem_"] foreignObject {
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  border: 1px solid var(--oc-border) !important;
+  background: var(--oc-surface) !important;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease !important;
+}
+
+nav[class*="guilds_"] [class*="listItem_"]:hover foreignObject {
+  border-color: var(--oc-orange) !important;
+  box-shadow: 0 0 0 2px var(--oc-orange-soft) !important;
+}
+
+[class*="sidebar_"] {
+  background: var(--oc-surface) !important;
+  border-right: 1px solid var(--oc-border) !important;
+}
+
+[class*="sidebar_"] header[class*="header_"], section[class*="title_"] {
+  background: var(--oc-surface) !important;
+  border-radius: 0 !important;
+  border-bottom: 1px solid var(--oc-border) !important;
+  box-shadow: none !important;
+}
+
+/* Channel / DM / settings rows: calm hover, clear selected state */
+[class*="privateChannels_"] [class*="channel_"] a {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+:is([class*="containerDefault_"] [class*="link_"],
+    [class*="privateChannels_"] [class*="channel_"] [class*="interactive_"],
+    [class*="standardSidebarView_"] nav [class*="item_"]) {
+  border-radius: 6px !important;
+  border: 1px solid transparent !important;
+  box-sizing: border-box !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+:is([class*="containerDefault_"] [class*="link_"],
+    [class*="privateChannels_"] [class*="channel_"] [class*="interactive_"],
+    [class*="standardSidebarView_"] nav [class*="item_"]):hover,
+:is([class*="containerDefault_"] [class*="link_"],
+    [class*="privateChannels_"] [class*="channel_"] [class*="interactive_"],
+    [class*="standardSidebarView_"] nav [class*="item_"]):focus-visible {
+  background-color: rgba(255, 255, 255, 0.045) !important;
+  border-color: var(--oc-border) !important;
+}
+
+:is([class*="modeSelected_"] [class*="link_"],
+    [class*="privateChannels_"] [class*="channel_"] [class*="interactiveSelected_"],
+    [class*="standardSidebarView_"] nav [class*="selected_"]) {
+  background-color: var(--oc-orange-soft) !important;
+  border-color: var(--oc-orange-line) !important;
+  box-shadow: inset 3px 0 0 var(--oc-orange) !important;
+}
+
+:is([class*="modeSelected_"] [class*="link_"],
+    [class*="privateChannels_"] [class*="channel_"] [class*="interactiveSelected_"],
+    [class*="standardSidebarView_"] nav [class*="selected_"]) * {
+  color: #fff4e8 !important;
+}
+
+:is([class*="modeSelected_"] [class*="link_"],
+    [class*="privateChannels_"] [class*="channel_"] [class*="interactiveSelected_"],
+    [class*="standardSidebarView_"] nav [class*="selected_"]):hover {
+  background-color: var(--oc-orange-soft-hover) !important;
+}
+
+/* Member list */
+aside[class*="membersWrap_"], [class*="members_"], [class*="nowPlayingColumn_"] {
+  background: var(--oc-surface) !important;
+  border-left: 1px solid var(--oc-border) !important;
+}
+
+aside[class*="membersWrap_"] [class*="member_"]:hover {
+  background-color: rgba(255, 255, 255, 0.045) !important;
+  border-radius: 6px !important;
+}
+
+/* Reactions */
+[class*="reaction_"] {
+  background-color: var(--oc-surface-raised) !important;
+  border: 1px solid var(--oc-border-strong) !important;
+  border-radius: 6px !important;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+[class*="reaction_"]:hover {
+  background-color: var(--oc-surface-hover) !important;
+  border-color: var(--oc-orange) !important;
+}
+
+[class*="reactionMe_"] {
+  background-color: var(--oc-orange-soft) !important;
+  border-color: var(--oc-orange) !important;
+}
+
+/* Primary buttons: burnt orange with dark ink for strong contrast */
+button[class*="lookFilled_"][class*="colorBrand_"] {
+  background-color: var(--oc-orange) !important;
+  color: #17110b !important;
+  font-weight: 700;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+button[class*="lookFilled_"][class*="colorBrand_"]:hover {
+  background-color: var(--oc-orange-bright) !important;
+}
+
+button[class*="lookFilled_"][class*="colorBrand_"]:focus-visible {
+  box-shadow: 0 0 0 2px #17110b, 0 0 0 4px var(--oc-orange-bright) !important;
+}
+
+/* Unread / mention count badges */
+[class*="numberBadge_"] {
+  background-color: var(--oc-orange) !important;
+  color: #17110b !important;
+  font-weight: 700;
+}
+
+/* Chat input */
+[class*="channelTextArea_"] [class*="scrollableContainer_"],
+[class*="scrollableContainer_"] {
+  background-color: var(--oc-surface-raised) !important;
+  border: 1px solid var(--oc-border-strong) !important;
+  border-radius: 9px !important;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+[class*="channelTextArea_"] [class*="scrollableContainer_"]:focus-within,
+[class*="scrollableContainer_"]:focus-within {
+  border-color: var(--oc-orange) !important;
+  box-shadow: 0 0 0 1px var(--oc-orange-line) !important;
+}
+
+/* Bottom user panel */
+:is(section[class*="panels_"], div[class*="panels_"]) {
+  background: #131311 !important;
+  border-top: 1px solid var(--oc-border) !important;
+}
+
+:is(section[class*="panels_"], div[class*="panels_"]) button:hover {
+  background: rgba(224, 112, 43, 0.16) !important;
+}
+
+/* Menus, popouts, tooltips */
+[class*="menu_"] {
+  background-color: var(--oc-surface-raised) !important;
+  border: 1px solid var(--oc-border-strong) !important;
+  border-radius: 9px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+[class*="menu_"] [class*="item_"]:is([class*="focused_"], :hover, :focus-visible) {
+  background-color: var(--oc-orange-soft) !important;
+  color: var(--oc-orange-pale) !important;
+  border-radius: 5px !important;
+}
+
+[role="tooltip"] {
+  background-color: #0b0b0a !important;
+  border: 1px solid var(--oc-orange-line) !important;
+  color: var(--text-normal) !important;
+  border-radius: 6px !important;
+}
+
+[class*="userPopoutOuter_"] {
+  border: 1px solid var(--oc-border-strong) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

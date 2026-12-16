@@ -8,6 +8,7 @@ Custom CSS themes for BetterDiscord — hand-tuned selectors and palettes for a 
 | --- | --- | --- |
 | **NXE_360** | [`themes/NXE_360.theme.css`](themes/NXE_360.theme.css) | Compact recreation of the classic Xbox 360 NXE dashboard — lime-on-charcoal palette, glows, and dashboard-style cards. |
 | **Portheon Dark Gold** | [`themes/portheon-dark-gold.theme.css`](themes/portheon-dark-gold.theme.css) | Clean dark charcoal with warm gold accents, bright yellow mentions, and rounded square avatars. |
+| **OpenCode Burnt Orange** | [`themes/opencode-burnt-orange.theme.css`](themes/opencode-burnt-orange.theme.css) | Sleek matte charcoal inspired by OpenCode — burnt orange accents, warm neutral surfaces, and calm focus states. |
 
 ## Install
 
